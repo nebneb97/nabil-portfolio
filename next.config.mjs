@@ -28,6 +28,15 @@ const securityHeaders = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   outputFileTracingRoot: path.join(__dirname),
+  // The old pages are now sections of the home page.
+  async redirects() {
+    return [
+      { source: "/resume", destination: "/#about", permanent: true },
+      { source: "/projects", destination: "/#work", permanent: true },
+      { source: "/solutions", destination: "/#services", permanent: true },
+      { source: "/contacts", destination: "/#contact", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
