@@ -13,7 +13,7 @@ const Photo = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4, duration: 0.6, ease: "easeIn" }}
-          className="absolute inset-[28px] xl:inset-[38px] rounded-full overflow-hidden bg-zinc-900 border-4 border-zinc-800 z-10"
+          className="absolute inset-[28px] xl:inset-[38px] rounded-full overflow-hidden bg-zinc-200 dark:bg-zinc-900 border-4 border-white dark:border-zinc-800 z-10"
           style={{
             boxShadow:
               "0 0 60px rgba(56,189,248,0.18), 0 0 120px rgba(56,189,248,0.07), 0 20px 60px rgba(0,0,0,0.6)",
