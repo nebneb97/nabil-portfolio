@@ -7,6 +7,7 @@ import { countVisit } from "@/lib/visits";
 import CaseSheet from "./CaseSheet";
 import { Slab } from "./Faces";
 import MenuSheet from "./MenuSheet";
+import ScrollThread from "./ScrollThread";
 import About from "./sections/About";
 import Contact from "./sections/Contact";
 import Header from "./sections/Header";
@@ -56,6 +57,7 @@ export default function Site() {
 
       {/* data-bg, data-ink and data-name on each section tell the page which colours and label to use. */}
       <main>
+        <ScrollThread />
         <Hero />
         <Work onOpen={setOpenCase} />
         <About />

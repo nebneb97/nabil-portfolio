@@ -69,15 +69,21 @@ function Cloud() {
 
 const ART = { web: Web, backend: Backend, mobile: Mobile, cloud: Cloud };
 
-// The services card: a drawing, the name, and the tools used for it.
+// The services card: a drawing, the name, and the tools used for it. Every service is drawn once and
+// stacked; picking another crossfades to it, so the card changes smoothly instead of swapping at once.
 export default function ServiceArt({ screen }: { screen: string }) {
-  const s = services.find((x) => x.screen === screen) ?? services[0];
-  const Art = ART[s.art];
   return (
     <>
-      <svg className="art" viewBox="0 0 400 260" aria-hidden="true"><Art /></svg>
-      <b>{s.screen}</b>
-      <small>{s.stack.join(" · ")}</small>
+      {services.map((s) => {
+        const Art = ART[s.art];
+        return (
+          <div key={s.screen} className={s.screen === screen ? "pane on" : "pane"}>
+            <svg className="art" viewBox="0 0 400 260" aria-hidden="true"><Art /></svg>
+            <b>{s.screen}</b>
+            <small>{s.stack.join(" · ")}</small>
+          </div>
+        );
+      })}
     </>
   );
 }

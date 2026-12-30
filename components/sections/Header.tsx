@@ -6,7 +6,8 @@ export default function Header({ onMenu }: { onMenu: () => void }) {
   return (
     <header>
       <a href="#top"><Roll>Nabil Adib</Roll></a>
-      <span id="where" aria-hidden="true"><span>Full stack developer</span></span>
+      {/* Green dot: "online", open to work. The label next to it follows the section in view. */}
+      <span className="status" aria-hidden="true"><i className="live" /><span id="where"><span>Full Stack Developer</span></span></span>
       <nav aria-label="Main">
         {links.map(([href, label]) => <a key={href} href={href}><Roll>{label}</Roll></a>)}
         <a href="#contact" className="pill"><Roll>Start a project</Roll></a>

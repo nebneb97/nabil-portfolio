@@ -15,9 +15,9 @@ export type Motion = {
 
 // ---------- the dials: change these to change the feel ----------
 const FEEL = {
-  glide: 0.09, // scroll smoothness. Lower = floatier, higher = snappier
+  glide: 0.12, // scroll smoothness. Lower = floatier, higher = snappier
   colourFade: 0.9, // seconds for the page colour to change
-  rest: 0.2, // how long the screen stays on each stop (0 to 0.45)
+  rest: 0.08, // how long the screen stays on each stop (0 to 0.45)
   mouseTilt: 9, // degrees the screen leans towards the mouse
   scrollTilt: 0.32, // how much fast scrolling tips the screen
   depth: 260, // how far back the screen flies between stops
@@ -29,6 +29,56 @@ const $ = <T extends HTMLElement = HTMLElement>(s: string, el: ParentNode = docu
 const $$ = <T extends HTMLElement = HTMLElement>(s: string, el: ParentNode = document) => [...el.querySelectorAll<T>(s)];
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+
+/* ---------- decode: letters flicker through random characters, then lock in left to right ----------
+   One effect for the big name and the header label, so the two read as a single chain. */
+const GLYPHS = "abcdefghijklmnopqrstuvwxyz0123456789#%&*+/<>";
+// step: seconds between letters locking in. spin: how long each letter flickers.
+// swap: seconds each random character stays up. Keep it gentle (0.12+); faster is hard on the eyes.
+const DECODE = { step: 0.09, spin: 0.6, swap: 0.14 };
+const running = new WeakSet<HTMLElement>();
+
+// Wraps each letter of an element's text in its own span, so it can flicker separately.
+function splitLetters(el: HTMLElement) {
+  const text = el.textContent ?? "";
+  el.replaceChildren(...[...text].map((c) => {
+    const s = document.createElement("span");
+    s.className = "ch";
+    s.textContent = c;
+    return s;
+  }));
+  return $$(".ch", el);
+}
+
+function decode(owner: HTMLElement, chars: HTMLElement[], delay = 0, pace = 1) {
+  if (running.has(owner)) return;
+  running.add(owner);
+  const finals = chars.map((c) => (c.dataset.ch ??= c.textContent ?? ""));
+  // Hold each letter's width while it flickers, so the line never wobbles.
+  for (const c of chars) { c.style.width = `${c.getBoundingClientRect().width}px`; c.style.textAlign = "center"; }
+  const step = DECODE.step * pace, spin = DECODE.spin * pace;
+  const clock = { t: 0 };
+  let tick = -1;
+  gsap.to(clock, {
+    t: spin + step * chars.length, duration: spin + step * chars.length, delay, ease: "none",
+    onUpdate() {
+      // Only change the characters a few times a second, not every frame.
+      const now = Math.floor(clock.t / DECODE.swap);
+      if (now === tick) return;
+      tick = now;
+      chars.forEach((c, i) => {
+        const f = finals[i];
+        if (f.trim() === "" || clock.t >= spin + step * i) { c.textContent = f; return; }
+        const g = GLYPHS[(Math.random() * GLYPHS.length) | 0];
+        c.textContent = f === f.toUpperCase() ? g.toUpperCase() : g;
+      });
+    },
+    onComplete() {
+      chars.forEach((c, i) => { c.textContent = finals[i]; c.style.width = ""; c.style.textAlign = ""; });
+      running.delete(owner);
+    },
+  });
+}
 
 export function startMotion(): Motion {
   const root = document.documentElement;
@@ -75,6 +125,9 @@ export function startMotion(): Motion {
 
   /* ---------- page colour and header label follow the section in view ---------- */
   const zones = $$("[data-bg]");
+  // Each section's own text colour, for its faint backdrop. That way the backdrops don't repaint
+  // every time the page colour fades between sections.
+  for (const z of zones) z.style.setProperty("--sink", z.dataset.ink ?? "");
   const where = $("#where");
   const whereStart = [...where.children];
   let zone: HTMLElement | null = null;
@@ -93,6 +146,7 @@ export function startMotion(): Motion {
     if (still || !was) { where.replaceChildren(label); return; }
     const old = [...where.children];
     where.append(label);
+    decode(label, splitLetters(label), 0.1, 0.6);
     gsap.to(where.children, {
       y: -where.clientHeight * old.length, duration: 0.7, ease: "expo.out", overwrite: true,
       onComplete() { old.forEach((o) => o.remove()); gsap.set(label, { y: 0 }); },
@@ -127,6 +181,7 @@ export function startMotion(): Motion {
   const shine = $(".shine", slab);
   const depthLayers = $$("[data-depth]", slab).map((el) => ({ el, d: Number(el.dataset.depth) }));
   const belt = $("#belt");
+  let beltHalf = belt.scrollWidth / 2;
   let beltX = 0, speed = 0, last = scrollY, shown = 0;
 
   const show = (side: "front" | "rear", key = "") => {
@@ -187,20 +242,41 @@ export function startMotion(): Motion {
     for (const l of depthLayers) l.el.style.transform = `translate3d(${(leanX * l.d * FEEL.avatarDepth).toFixed(2)}px, ${(leanY * l.d * FEEL.avatarDepth * 0.5).toFixed(2)}px, 0)`;
 
     // The row of tools drifts by itself and runs with your scroll.
-    const half = belt.scrollWidth / 2;
+    const half = beltHalf;
     beltX = (beltX - FEEL.beltSpeed - moved * 0.55) % half;
     if (beltX > 0) beltX -= half;
     belt.style.transform = `translate3d(${beltX}px, 0, 0)`;
   };
   gsap.ticker.add(frame);
+  // Measured on load and resize, not every frame (measuring forces the browser to redo the layout).
+  addEventListener("resize", () => { beltHalf = belt.scrollWidth / 2; }, { signal });
+  document.fonts.ready.then(() => { beltHalf = belt.scrollWidth / 2; });
 
   // Click turns the card to its code side; click again (or scroll away) turns it back.
   function setFlip(on: boolean) {
     flipped = on ? shown : -1;
     gsap.to(at, { flip: on ? 180 : 0, duration: 0.9, ease: "back.out(1.3)", overwrite: "auto" });
   }
-  const nudge = () => { gsap.killTweensOf(at, "turn"); gsap.fromTo(at, { turn: -360 }, { turn: 0, duration: 1.1, ease: "expo.out" }); };
-  const waveMail = () => { gsap.fromTo("#mail i", { y: 0 }, { y: "-.16em", duration: 0.22, stagger: 0.018, yoyo: true, repeat: 1, ease: "sine.inOut" }); };
+  // A small, gentle sway when a service is picked (the drawing crossfades meanwhile; see ServiceArt).
+  const nudge = () => { gsap.killTweensOf(at, "turn"); gsap.fromTo(at, { turn: -14 }, { turn: 0, duration: 1.2, ease: "elastic.out(1, .55)" }); };
+  // Copying the email: the letters wave, and a burst of little code symbols flies out of the address.
+  const waveMail = () => {
+    gsap.fromTo("#mail i", { y: 0 }, { y: "-.16em", duration: 0.22, stagger: 0.018, yoyo: true, repeat: 1, ease: "sine.inOut" });
+    const box = mail.parentElement!, r = mail.getBoundingClientRect(), b = box.getBoundingClientRect();
+    for (let i = 0; i < 22; i++) {
+      const bit = document.createElement("span");
+      bit.className = "burst";
+      bit.textContent = "{}</>;✓*#"[i % 9];
+      bit.style.left = `${r.left - b.left + r.width * (0.15 + Math.random() * 0.7)}px`;
+      bit.style.top = `${r.top - b.top + r.height * 0.45}px`;
+      box.appendChild(bit);
+      const a = Math.random() * Math.PI * 2, far = 80 + Math.random() * 170;
+      gsap.fromTo(bit, { x: 0, y: 0, scale: 0.4, opacity: 1, rotate: 0 }, {
+        x: Math.cos(a) * far, y: Math.sin(a) * far - 60, scale: 1, rotate: gsap.utils.random(-120, 120), opacity: 0,
+        duration: 1.1 + Math.random() * 0.5, ease: "expo.out", onComplete: () => bit.remove(),
+      });
+    }
+  };
 
   /* ---------- mouse tilt, flick to spin, label by the cursor ---------- */
   const tip = $("#tip");
@@ -247,6 +323,19 @@ export function startMotion(): Motion {
       .to(at, { drop: 0, turn: 0, duration: 2 }, 0.45)
       .from(".hero .say, .hero .cue", { y: 40, autoAlpha: 0, duration: 1.1, stagger: 0.1 }, 1.1)
       .from("header", { y: -70, duration: 1.1 }, 1.1);
+
+    // The name decodes as its letters rise; the header label picks up the chain as the header drops in.
+    const name = $(".hero h1"), nameChars = $$(".hero h1 .w > span");
+    decode(name, nameChars, 0.1);
+    const firstLabel = where.firstElementChild as HTMLElement | null;
+    if (firstLabel) decode(firstLabel, splitLetters(firstLabel), 1.45, 0.6);
+    // Hovering replays it, but at most once every 8 seconds.
+    let replayed = 0;
+    name.addEventListener("pointerenter", () => {
+      if (performance.now() - replayed < 8000) return;
+      replayed = performance.now();
+      decode(name, nameChars, 0, 0.8);
+    }, { signal });
 
     const apart = { trigger: ".hero", start: "top top", end: "bottom top", scrub: true };
     gsap.to(".hero h1 b:first-child", { xPercent: -26, ease: "none", scrollTrigger: apart });

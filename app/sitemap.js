@@ -3,6 +3,8 @@ export default function sitemap() {
 
   const routes = [
     { url: base, priority: 1 },
+    { url: `${base}/privacy`, priority: 0.3 },
+    { url: `${base}/terms`, priority: 0.3 },
   ];
 
   return routes.map((route) => ({

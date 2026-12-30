@@ -11,11 +11,11 @@ export const metadata: Metadata = {
   title: "Nabil Adib — Full Stack Developer",
   keywords: ["Portfolio", "Nabil Adib", "Web Developer", "Software Engineer", "Flutter Developer", "Next.js", "React"],
   description:
-    "Full Stack developer building fast, modern web and mobile applications. Based in Selangor, Malaysia. Available for freelance and full-time roles.",
+    "Full Stack Developer building fast, modern web and mobile applications. Based in Selangor, Malaysia. Available for freelance and full-time roles.",
   metadataBase: new URL(site),
   openGraph: {
     title: "Nabil Adib — Full Stack Developer",
-    description: "Full Stack developer building fast, modern web and mobile applications. Based in Selangor, Malaysia.",
+    description: "Full Stack Developer building fast, modern web and mobile applications. Based in Selangor, Malaysia.",
     url: site,
     siteName: "Nabil Adib Portfolio",
     images: [{ url: "/assets/og-image.png", width: 1200, height: 630, alt: "Nabil Adib — Full Stack Developer" }],
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Nabil Adib — Full Stack Developer",
-    description: "Full Stack developer building fast, modern web and mobile applications.",
+    description: "Full Stack Developer building fast, modern web and mobile applications.",
     images: ["/assets/og-image.png"],
   },
 };

@@ -140,7 +140,7 @@ export function mountAvatar(host: HTMLElement, { animate, onReady }: { animate: 
   } catch {
     return null; // no WebGL: the caller shows the photo instead
   }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); // sharp enough on a small card, much lighter than 2x
   renderer.setClearColor(0x000000, 0);
   host.appendChild(renderer.domElement);
 

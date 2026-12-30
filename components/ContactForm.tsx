@@ -50,6 +50,7 @@ export default function ContactForm({ asked = "" }: { asked?: string }) {
         <button type="submit" disabled={status.kind === "sending"}><Roll>Send message</Roll><span aria-hidden="true">→</span></button>
         <p role="status" className={status.kind}>{status.text}</p>
       </div>
+      <p className="legal-note">I only use your details to reply to you. See the <a href="/privacy">privacy notice</a>.</p>
     </form>
   );
 }
