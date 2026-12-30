@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nabil Adib — Full Stack Developer</title>
+<meta name="description" content="Nabil Adib, Full Stack Developer in Selangor, Malaysia. Fast apps, clean code, for real people.">
+<script>
+  // Dark is the default; saved choice wins.
+  try { if (localStorage.getItem("theme") === "light") document.documentElement.classList.remove("dark"); } catch (e) {}
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: { extend: { fontFamily: { mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"] } } },
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; overflow-x: hidden; scroll-padding-top: 72px; }
+  body { overflow-x: hidden; max-width: 100vw; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background-color: #F5F3EF;
+         background-image: radial-gradient(rgba(0,0,0,0.06) 1px, transparent 1px); background-size: 28px 28px; }
+  .dark body { background-color: #060608; background-image: radial-gradient(rgba(255,255,255,0.045) 1px, transparent 1px); }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .animate-marquee { animation: marquee 32s linear infinite; }
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .5s ease, transform .5s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  .acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.16,1,.3,1); }
+  .acc-panel.open { grid-template-rows: 1fr; }
+  .acc-panel > div { overflow: hidden; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes spinr { to { transform: rotate(-360deg); } }
+  @media (prefers-reduced-motion: reduce) { .animate-marquee, .spin, .spinr { animation: none !important; } .reveal { opacity: 1; transform: none; } }
+  .spin { animation: spin 30s linear infinite; } .spinr { animation: spinr 18s linear infinite; }
+  .orbit { animation: spin 7s linear infinite; } .orbit2 { animation: spinr 11s linear infinite; } .orbit3 { animation: spin 15s linear infinite; animation-delay: -5s; }
+  ::selection { background: #0ea5e9; color: #fff; }
+</style>
+</head>
+<body class="text-zinc-900 dark:text-white antialiased">
+
+<!-- HEADER -->
+<header id="header" class="fixed top-0 left-0 right-0 z-50 bg-[#F5F3EF] dark:bg-[#060608] border-b border-zinc-200 dark:border-zinc-800 transition-transform duration-300">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-12 h-16 flex items-center justify-between">
+    <a href="#home" class="text-lg font-bold tracking-tight">NA<span class="text-sky-500">.</span></a>
+    <nav id="desk-nav" class="hidden xl:flex items-center gap-8"></nav>
+    <div class="flex items-center gap-3">
+      <button id="theme" aria-label="Toggle theme" class="text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors p-1 text-lg">☀</button>
+      <a href="#contact" class="hidden xl:inline-flex items-center bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-5 py-2 uppercase tracking-wide transition-colors">Let's Talk</a>
+      <button id="burger" aria-label="Open menu" class="xl:hidden w-8 h-8 flex flex-col justify-center gap-1.5 items-end">
+        <span class="block w-6 h-0.5 bg-zinc-900 dark:bg-white"></span><span class="block w-4 h-0.5 bg-zinc-900 dark:bg-white"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div id="m-back" class="hidden fixed inset-0 bg-black/60" style="z-index:9998"></div>
+<aside id="m-panel" class="fixed top-0 right-0 h-full w-[80%] max-w-sm bg-white dark:bg-[#080810] border-l border-zinc-200 dark:border-zinc-800 flex flex-col p-6 transition-transform duration-300 translate-x-full" style="z-index:9999">
+  <button id="m-close" aria-label="Close menu" class="self-end text-2xl text-zinc-500 mb-8">✕</button>
+  <nav id="m-nav" class="flex flex-col gap-5 flex-1"></nav>
+  <a href="#contact" data-close class="flex items-center justify-center bg-zinc-900 text-white hover:bg-sky-600 dark:bg-white dark:text-zinc-950 dark:hover:bg-sky-500 dark:hover:text-white py-3.5 text-xs font-bold uppercase tracking-[0.1em] transition-colors">Let's Talk</a>
+</aside>
+
+<main class="pt-16">
+
+<!-- ================= HOME ================= -->
+<section id="home">
+  <div class="border-b border-zinc-200 dark:border-zinc-800">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-12 pt-16 xl:pt-24 pb-16">
+      <div class="flex flex-col xl:flex-row items-center justify-between gap-12 xl:gap-8">
+        <div class="text-center xl:text-left order-2 xl:order-none flex-1">
+          <p class="font-mono text-zinc-500 text-[11px] uppercase tracking-[0.16em] mb-8">Full Stack Developer — Selangor, Malaysia</p>
+          <h1 class="text-[clamp(40px,6vw,88px)] font-bold leading-[0.92] tracking-[-0.04em] mb-10">Fast Apps.<br>Clean Code.<br><span class="text-sky-500">For Real People.</span></h1>
+          <div class="border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/30 p-6 mb-8 max-w-md mx-auto xl:mx-0">
+            <div class="mb-3"><span class="text-lg text-zinc-600 dark:text-zinc-400"><span id="type"></span><span class="animate-pulse text-sky-600 dark:text-sky-500">|</span></span></div>
+            <p class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed text-left">That moment when someone uses something you built and it actually helps them — that's what keeps me going. I build web and mobile apps, from Next.js enterprise platforms to Flutter, with that goal in mind.</p>
+          </div>
+          <div class="flex gap-4 mb-8 justify-center xl:justify-start font-mono text-xs uppercase tracking-widest text-zinc-500">
+            <a class="hover:text-sky-600 dark:hover:text-sky-500 transition-colors" href="https://github.com/nebneb97" target="_blank" rel="noopener">GitHub</a>
+            <a class="hover:text-sky-600 dark:hover:text-sky-500 transition-colors" href="https://linkedin.com/in/nabiladib" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="hover:text-sky-600 dark:hover:text-sky-500 transition-colors" href="mailto:nabiladib70@gmail.com">Email</a>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center xl:items-start gap-3 justify-center xl:justify-start">
+            <a href="public/assets/RESUME_NABIL%20ADIB_.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-zinc-900 text-white hover:bg-sky-600 dark:bg-white dark:text-zinc-950 dark:hover:bg-sky-500 dark:hover:text-white px-6 py-3.5 text-xs font-bold uppercase tracking-[0.08em] transition-colors">Download CV ↓</a>
+            <a href="#projects" class="inline-flex items-center border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:border-zinc-900 hover:text-zinc-900 dark:hover:border-white dark:hover:text-white px-6 py-3.5 text-xs font-bold uppercase tracking-[0.08em] transition-colors">View My Work</a>
+          </div>
+        </div>
+
+        <!-- Photo -->
+        <div class="order-1 xl:order-none flex-shrink-0">
+          <div class="relative w-[280px] h-[280px] sm:w-[320px] sm:h-[320px] xl:w-[420px] xl:h-[420px]">
+            <div class="absolute inset-[28px] xl:inset-[38px] rounded-full overflow-hidden bg-zinc-200 dark:bg-zinc-900 border-4 border-white dark:border-zinc-800 z-10" style="box-shadow:0 0 60px rgba(56,189,248,.18),0 0 120px rgba(56,189,248,.07),0 20px 60px rgba(0,0,0,.35)">
+              <img src="public/assets/resume.png" alt="Nabil Adib" class="w-full h-full object-cover object-center">
+            </div>
+            <svg class="absolute inset-0 w-full h-full spin" fill="none" viewBox="0 0 506 506"><circle cx="253" cy="253" r="248" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-dasharray="120 60 25 25"/></svg>
+            <svg class="absolute inset-0 w-full h-full spinr" fill="none" viewBox="0 0 506 506"><circle cx="253" cy="253" r="235" stroke="rgba(56,189,248,.25)" stroke-width="1" stroke-dasharray="3 10"/></svg>
+            <div class="absolute inset-0 orbit"><div class="absolute top-0 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-sky-400" style="box-shadow:0 0 8px rgba(56,189,248,.9),0 0 16px rgba(56,189,248,.4)"></div></div>
+            <div class="absolute inset-0 orbit2"><div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-sky-300/50"></div></div>
+            <div class="absolute inset-0 orbit3"><div class="absolute top-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-zinc-400/50 dark:bg-white/25"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marquee -->
+  <div class="relative overflow-hidden border-b border-zinc-200 dark:border-zinc-800/60 py-4 mb-16 bg-zinc-100 dark:bg-zinc-900/20">
+    <div id="marquee" class="flex animate-marquee gap-10 w-max"></div>
+  </div>
+
+  <!-- Stats -->
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-12 pb-16">
+    <div id="stats" class="grid grid-cols-2 xl:grid-cols-4 divide-x divide-y xl:divide-y-0 divide-zinc-200 dark:divide-zinc-800 border border-zinc-200 dark:border-zinc-800 overflow-hidden"></div>
+  </div>
+
+  <!-- Process -->
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-12 pb-24">
+    <div class="reveal mb-10">
+      <p class="font-mono text-sky-600 dark:text-sky-500 text-xs font-semibold uppercase tracking-widest mb-2">Process</p>
+      <h2 class="text-2xl xl:text-3xl font-bold">How I Work</h2>
+    </div>
+    <div id="process" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-px bg-zinc-200 dark:bg-zinc-800"></div>
+  </div>
+
+  <!-- Featured -->
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-12 pb-24">
+    <div class="reveal flex items-end justify-between mb-10">
+      <div>
+        <p class="font-mono text-sky-600 dark:text-sky-500 text-xs font-semibold uppercase tracking-widest mb-2">Selected Work</p>
+        <h2 class="text-2xl xl:text-3xl font-bold">Featured Projects</h2>
+      </div>
+      <a href="#projects" class="font-mono text-xs text-zinc-500 hover:text-sky-600 dark:hover:text-sky-500 uppercase tracking-widest transition-colors">View all →</a>
+    </div>
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+      <div class="reveal xl:col-span-2">
+        <a href="#projects" data-open="01" class="group block border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors h-full min-h-[380px] overflow-hidden grid grid-cols-1 xl:grid-cols-2">
+          <div class="bg-white dark:bg-zinc-900 p-8 flex flex-col justify-between gap-8">
+            <div class="flex items-center justify-between"><span class="font-mono text-sky-600 dark:text-sky-400 text-xs uppercase tracking-widest">Enterprise Web App</span><span class="font-mono text-zinc-400 dark:text-zinc-600 text-xs">01</span></div>
+            <div>
+              <h3 class="text-2xl xl:text-3xl font-bold mb-3 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">Media Command Centre</h3>
+              <p class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed mb-6">Media intelligence platform for monitoring, analysing, and reporting news coverage — with AI analysis, social listening via Apify, and RBAC. Deployed across 7 AWS services.</p>
+              <p class="font-mono text-[11px] text-zinc-400 dark:text-zinc-500">Next.js · React · Node.js · Prisma · PostgreSQL · AWS</p>
+            </div>
+          </div>
+          <div class="relative hidden xl:block bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+            <img src="public/assets/Image%20MCC%20LOGIN.png" alt="Media Command Centre screenshot" class="absolute inset-0 w-full h-full object-cover object-top opacity-60 group-hover:opacity-75 group-hover:scale-105 transition-all duration-700">
+          </div>
+        </a>
+      </div>
+      <div class="reveal">
+        <a href="#projects" data-open="02" class="group border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors h-full min-h-[380px] overflow-hidden flex flex-col">
+          <div class="relative h-44 bg-zinc-200 dark:bg-zinc-800 overflow-hidden flex-shrink-0"><img src="public/assets/Gambar%20EPIBG.png" alt="ePIBG screenshot" class="absolute inset-0 w-full h-full object-cover object-top opacity-55 group-hover:opacity-70 group-hover:scale-105 transition-all duration-700"></div>
+          <div class="bg-white dark:bg-zinc-900 p-6 flex flex-col justify-between flex-1 gap-6">
+            <span class="font-mono text-sky-600 dark:text-sky-400 text-xs uppercase tracking-widest">Enterprise Web</span>
+            <div>
+              <p class="font-mono text-zinc-400 dark:text-zinc-600 text-xs mb-2">02</p>
+              <h3 class="text-lg font-bold mb-2 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">ePIBG — Digital School Platform</h3>
+              <p class="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed mb-4">Led the Digital Consent and Treasurer modules end-to-end — from planning to deployment on AWS Amplify.</p>
+              <p class="font-mono text-[11px] text-zinc-400 dark:text-zinc-500">Next.js · React · TypeScript · PostgreSQL · AWS</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="reveal">
+        <a href="#projects" data-open="03" class="group block min-h-[240px] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors h-full p-6 flex flex-col justify-between gap-6">
+          <div class="flex items-center justify-between"><span class="font-mono text-sky-600 dark:text-sky-400 text-xs uppercase tracking-widest">Fullstack Web</span><span class="font-mono text-zinc-400 dark:text-zinc-600 text-xs">03</span></div>
+          <div>
+            <h3 class="text-lg font-bold mb-2 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">Cloud Testing Platform</h3>
+            <p class="text-zinc-500 text-xs leading-relaxed mb-4">Resolved 30+ frontend issues during internship, improving testing reliability by 25%.</p>
+            <p class="font-mono text-[11px] text-zinc-400 dark:text-zinc-500">Next.js · React · TypeScript · Tailwind · Prisma</p>
+          </div>
+        </a>
+      </div>
+      <div class="reveal xl:col-span-2">
+        <a href="#projects" data-open="04" class="group block min-h-[240px] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors h-full p-6 flex flex-col justify-between gap-6">
+          <div class="flex items-center justify-between"><span class="font-mono text-sky-600 dark:text-sky-400 text-xs uppercase tracking-widest">Mobile App</span><span class="font-mono text-zinc-400 dark:text-zinc-600 text-xs">04</span></div>
+          <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6">
+            <div>
+              <h3 class="text-2xl font-bold mb-2 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">Equip&amp;Go Rental App</h3>
+              <p class="text-zinc-600 dark:text-zinc-400 text-sm max-w-sm">Cross-platform Flutter app — Google Maps, Firebase real-time data, push notifications, and multi-role access for users, vendors, and admins.</p>
+            </div>
+            <p class="font-mono text-[11px] text-zinc-400 dark:text-zinc-500">Flutter · Firebase</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="border-t border-zinc-200 dark:border-zinc-800">
+  <div class="border-b border-zinc-200 dark:border-zinc-800">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-12 pt-16 xl:pt-24 pb-12 xl:pb-16">
+      <p class="font-mono text-zinc-500 text-[11px] uppercase tracking-[0.16em] mb-6">Full Stack Developer — Selangor, Malaysia</p>
+      <h2 class="text-[clamp(52px,8vw,96px)] font-bold leading-[0.88] tracking-[-0.04em] mb-10">Nabil<br><span class="text-sky-500">Adib</span></h2>
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 xl:gap-16">
+        <p class="text-zinc-700 dark:text-zinc-300 text-[17px] leading-[1.7]">There's a specific moment when something you built just clicks for someone using it — that's the feeling I've been chasing since I wrote my first line of code.</p>
+        <p class="text-zinc-500 text-[15px] leading-[1.7]">I build web and mobile applications with care: clean architecture, systems that scale, and software that solves real problems without getting in the way. Open to freelance work worth caring about.</p>
+      </div>
+    </div>
+  </div>
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-12 py-16 xl:py-20">
+    <div class="grid grid-cols-1 xl:grid-cols-[1fr_3fr] gap-14 xl:gap-24 items-start">
+      <div class="xl:sticky xl:top-24">
+        <div id="facts" class="font-mono text-[11px]"></div>
+        <a href="public/assets/RESUME_NABIL%20ADIB_.pdf" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 mt-6 bg-zinc-900 text-white hover:bg-sky-600 dark:bg-white dark:text-zinc-950 dark:hover:bg-sky-500 dark:hover:text-white py-4 px-6 text-xs font-bold uppercase tracking-[0.08em] transition-colors">Download CV ↓</a>
+        <div class="mt-6 border border-zinc-200 dark:border-zinc-800 p-4">
+          <div class="flex items-center gap-2 mb-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse"></span><span class="font-mono text-sky-600 dark:text-sky-500 text-[10px] uppercase tracking-widest">Available</span></div>
+          <p class="font-mono text-zinc-500 text-[11px] leading-relaxed">Open to freelance projects and select full-time roles.</p>
+        </div>
+      </div>
+      <div class="flex flex-col gap-16">
+        <div class="border-b border-zinc-200 dark:border-zinc-800 pb-10">
+          <p class="font-mono text-zinc-500 text-[11px] uppercase tracking-[0.14em] border-b border-zinc-900 dark:border-white pb-3 mb-8">In Brief</p>
+          <div id="brief" class="flex flex-col gap-3"></div>
+        </div>
+        <div>
+          <p class="font-mono text-zinc-500 text-[11px] uppercase tracking-[0.14em] border-b border-zinc-900 dark:border-white pb-3">Experience</p>
+          <div id="exp"></div>
+        </div>
+        <div>
+          <p class="font-mono text-zinc-500 text-[11px] uppercase tracking-[0.14em] border-b border-zinc-900 dark:border-white pb-3">Education</p>
+          <div id="edu"></div>
+        </div>
+        <div>
+          <p class="font-mono text-zinc-500 text-[11px] uppercase tracking-[0.14em] border-b border-zinc-900 dark:border-white pb-3 mb-8">Skills &amp; Technologies</p>
+          <div id="skills" class="flex flex-col gap-8"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" class="border-t border-zinc-200 dark:border-zinc-800">
+  <div class="border-b border-zinc-200 dark:border-zinc-800">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-12 pt-16 xl:pt-24 pb-12 xl:pb-16">
+      <p class="font-mono text-zinc-500 text-[11px] uppercase tracking-[0.16em] mb-6">My Work</p>
+      <h2 class="text-[clamp(52px,8vw,96px)] font-bold leading-[0.88] tracking-[-0.04em] mb-10">Projects</h2>
+      <p class="text-zinc-600 dark:text-zinc-400 max-w-lg text-[15px] leading-[1.7]">Some led from scratch, others as part of a team, one just because the idea was worth it. All shipped to real users.</p>
+    </div>
+  </div>
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-12 py-12 xl:py-16">
+    <div id="filters" class="flex items-center gap-2 mb-12"></div>
+    <div id="acc" class="border-t border-zinc-200 dark:border-zinc-800"></div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services" class="border-t border-zinc-200 dark:border-zinc-800">
+  <div class="border-b border-zinc-200 dark:border-zinc-800">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-12 pt-16 xl:pt-24 pb-12 xl:pb-16">
+      <p class="font-mono text-zinc-500 text-[11px] uppercase tracking-[0.16em] mb-6">What I Do</p>
+      <h2 class="text-[clamp(52px,8vw,96px)] font-bold leading-[0.88] tracking-[-0.04em] mb-10">Services</h2>
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 xl:gap-16">
+        <p class="text-zinc-700 dark:text-zinc-300 text-[17px] leading-[1.7]">I don't take on everything. These are the areas I've worked in professionally, care about doing well, and can speak to honestly.</p>
+        <p class="text-zinc-500 text-[15px] leading-[1.7]">Each service below is backed by real work — not just a skill list. The project references link directly to what that looks like in practice.</p>
+      </div>
+    </div>
+  </div>
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-12 py-16 xl:py-20">
+    <div id="svc" class="border-t border-zinc-200 dark:border-zinc-800"></div>
+    <div class="reveal mt-16 xl:mt-20 border border-zinc-200 dark:border-zinc-800 p-8 xl:p-12 flex flex-col xl:flex-row items-start xl:items-center justify-between gap-8">
+      <div>
+        <h3 class="font-bold text-2xl mb-2 tracking-tight">Have a project in mind?</h3>
+        <p class="text-zinc-500 text-sm max-w-md leading-relaxed">Tell me what you're building. I'll tell you honestly whether I can help and what that would look like.</p>
+      </div>
+      <a href="#contact" class="flex-shrink-0 bg-zinc-900 text-white hover:bg-sky-600 dark:bg-white dark:text-zinc-950 dark:hover:bg-sky-500 dark:hover:text-white py-4 px-8 text-xs font-bold uppercase tracking-[0.08em] transition-colors">Start a conversation →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="border-t border-zinc-200 dark:border-zinc-800">
+  <div class="border-b border-zinc-200 dark:border-zinc-800">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-12 pt-16 xl:pt-24 pb-12 xl:pb-16">
+      <p class="font-mono text-zinc-500 text-[11px] uppercase tracking-[0.16em] mb-6">Get In Touch</p>
+      <h2 class="text-[clamp(52px,8vw,96px)] font-bold leading-[0.88] tracking-[-0.04em] mb-10">Let's<br><span class="text-sky-500">Talk.</span></h2>
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 xl:gap-16">
+        <p class="text-zinc-700 dark:text-zinc-300 text-[17px] leading-[1.7]">I read every message. Whether you have a project that needs building or just want to talk shop — either works for me.</p>
+        <p class="text-zinc-500 text-[15px] leading-[1.7]">Currently open to freelance projects and select full-time roles.</p>
+      </div>
+    </div>
+  </div>
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-12 py-16 xl:py-20">
+    <div class="grid grid-cols-1 xl:grid-cols-[1.2fr_2fr] gap-14 xl:gap-24 items-start">
+      <div class="xl:sticky xl:top-24 flex flex-col gap-8">
+        <div class="font-mono text-[11px]">
+          <div id="copy-email" class="flex justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 py-2.5 cursor-pointer group"><span class="text-zinc-500 uppercase tracking-widest">Email</span><span id="copy-label" class="text-right group-hover:text-sky-600 dark:group-hover:text-sky-400">nabiladib70@gmail.com</span></div>
+          <div class="flex justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 py-2.5"><span class="text-zinc-500 uppercase tracking-widest">Location</span><span>Selangor, Malaysia</span></div>
+          <div class="flex justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 py-2.5"><span class="text-zinc-500 uppercase tracking-widest">GitHub</span><a class="text-sky-600 dark:text-sky-400 hover:underline" href="https://github.com/nebneb97" target="_blank" rel="noopener">nebneb97</a></div>
+          <div class="flex justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 py-2.5"><span class="text-zinc-500 uppercase tracking-widest">LinkedIn</span><a class="text-sky-600 dark:text-sky-400 hover:underline" href="https://linkedin.com/in/nabiladib" target="_blank" rel="noopener">nabiladib</a></div>
+          <p class="text-zinc-400 dark:text-zinc-700 text-[10px] mt-2">click email to copy</p>
+        </div>
+        <div class="border border-zinc-200 dark:border-zinc-800 p-4">
+          <div class="flex items-center gap-2 mb-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse"></span><span class="font-mono text-sky-600 dark:text-sky-500 text-[10px] uppercase tracking-widest">Available</span></div>
+          <p class="font-mono text-zinc-500 text-[11px] leading-relaxed">Open to freelance projects and select full-time roles.</p>
+        </div>
+        <div class="border-t border-zinc-200 dark:border-zinc-800 pt-6">
+          <p class="font-mono text-zinc-500 text-[10px] uppercase tracking-widest mb-4">What to Expect</p>
+          <ul id="expect" class="flex flex-col gap-3"></ul>
+        </div>
+      </div>
+
+      <div class="border border-zinc-200 dark:border-zinc-800 p-6 sm:p-8 xl:p-10">
+        <p class="font-mono text-zinc-500 text-[11px] uppercase tracking-[0.14em] border-b border-zinc-900 dark:border-white pb-3 mb-8">Send a Message</p>
+        <form id="form" novalidate class="flex flex-col gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1"><span class="font-mono text-zinc-500 text-[10px] uppercase tracking-widest mb-1">First Name <span class="text-sky-500">*</span></span><input name="firstName" placeholder="Nabil" class="fld"><em class="err text-red-500 text-xs not-italic px-1"></em></label>
+            <label class="flex flex-col gap-1"><span class="font-mono text-zinc-500 text-[10px] uppercase tracking-widest mb-1">Last Name</span><input name="lastName" placeholder="Adib" class="fld"></label>
+            <label class="flex flex-col gap-1"><span class="font-mono text-zinc-500 text-[10px] uppercase tracking-widest mb-1">Email <span class="text-sky-500">*</span></span><input name="email" type="email" placeholder="you@example.com" class="fld"><em class="err text-red-500 text-xs not-italic px-1"></em></label>
+            <label class="flex flex-col gap-1"><span class="font-mono text-zinc-500 text-[10px] uppercase tracking-widest mb-1">Phone</span><input name="phone" type="tel" placeholder="+60 12-345 6789" class="fld"></label>
+          </div>
+          <label class="flex flex-col gap-1"><span class="font-mono text-zinc-500 text-[10px] uppercase tracking-widest mb-1">Service</span>
+            <select name="service" class="fld">
+              <option value="">Select a service</option><option>Web App Development</option><option>Mobile App Development</option><option>Frontend Implementation</option><option>Bug Fixing &amp; QA</option>
+            </select></label>
+          <label class="flex flex-col gap-1"><span class="font-mono text-zinc-500 text-[10px] uppercase tracking-widest mb-1">Message <span class="text-sky-500">*</span></span><textarea name="message" rows="6" placeholder="Tell me about your project..." class="fld resize-none"></textarea><em class="err text-red-500 text-xs not-italic px-1"></em></label>
+          <div class="flex items-center justify-between pt-2">
+            <button type="submit" class="bg-zinc-900 text-white hover:bg-sky-600 dark:bg-white dark:text-zinc-950 dark:hover:bg-sky-500 dark:hover:text-white py-4 px-8 text-xs font-bold uppercase tracking-[0.08em] transition-colors">Send Message</button>
+            <p class="font-mono text-zinc-400 dark:text-zinc-600 text-[10px]">* required</p>
+          </div>
+          <p class="font-mono text-zinc-500 text-[10px]">Opens your email app with the message filled in.</p>
+        </form>
+      </div>
+    </div>
+
+    <div class="mt-20 xl:mt-24">
+      <p class="font-mono text-zinc-500 text-[11px] uppercase tracking-[0.14em] border-b border-zinc-900 dark:border-white pb-3 mb-10">Common Questions</p>
+      <div id="faq" class="grid grid-cols-1 xl:grid-cols-2 border border-zinc-200 dark:border-zinc-800"></div>
+    </div>
+  </div>
+
+  <!-- CTA banner -->
+  <div class="border-t border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900/20">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-12 py-20 flex flex-col xl:flex-row items-center justify-between gap-8 text-center xl:text-left">
+      <div>
+        <p class="font-mono text-sky-600 dark:text-sky-500 text-xs font-semibold uppercase tracking-widest mb-3">Open to Freelance</p>
+        <h3 class="text-3xl xl:text-4xl font-bold mb-3">Have a project worth building?</h3>
+        <p class="text-zinc-600 dark:text-zinc-400 max-w-md mx-auto xl:mx-0">I'm currently available for freelance work. If it's something worth doing properly, I'd like to hear about it.</p>
+      </div>
+      <a href="mailto:nabiladib70@gmail.com" class="flex-shrink-0 inline-flex items-center gap-2 bg-sky-500 hover:bg-sky-600 text-white px-8 py-4 text-sm font-semibold uppercase transition-colors">Let's Talk <span>→</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="border-t border-zinc-200 dark:border-zinc-800">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-12 py-10 xl:py-12">
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-10 xl:gap-20">
+      <div>
+        <a href="#home" class="text-xl font-bold tracking-tight mb-2 inline-block">NA<span class="text-sky-500">.</span></a>
+        <p class="font-mono text-zinc-500 text-[11px] uppercase tracking-widest mb-1">Full Stack Developer</p>
+        <p class="font-mono text-zinc-500 text-[11px] uppercase tracking-widest">Selangor, Malaysia</p>
+      </div>
+      <div>
+        <p class="font-mono text-zinc-500 text-[10px] uppercase tracking-[0.16em] mb-4">Navigation</p>
+        <nav id="foot-nav" class="flex flex-col gap-2.5"></nav>
+      </div>
+      <div>
+        <p class="font-mono text-zinc-500 text-[10px] uppercase tracking-[0.16em] mb-4">Get in Touch</p>
+        <a href="mailto:nabiladib70@gmail.com" class="block font-mono text-xs text-zinc-600 dark:text-zinc-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors mb-5 tracking-wide">nabiladib70@gmail.com</a>
+        <div class="flex gap-4 font-mono text-xs uppercase tracking-widest text-zinc-500">
+          <a href="https://github.com/nebneb97" target="_blank" rel="noopener" class="hover:text-sky-500 transition-colors">GitHub</a>
+          <a href="https://linkedin.com/in/nabiladib" target="_blank" rel="noopener" class="hover:text-sky-500 transition-colors">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-zinc-200/60 dark:border-zinc-800/60">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-12 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="font-mono text-[11px] text-zinc-500 tracking-wide">© <span id="yr"></span> Nabil Adib — Built to last, shipped with care.</p>
+      <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse"></span><span class="font-mono text-[11px] text-sky-600 dark:text-sky-500 uppercase tracking-widest">Available for freelance</span></div>
+    </div>
+  </div>
+</footer>
+
+<style type="text/tailwindcss">
+  @layer components {
+    .fld { @apply bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 px-4 py-3 text-sm focus:outline-none focus:border-sky-500 transition-colors w-full; }
+    .fld.bad { @apply border-red-500; }
+    .chip { @apply inline-flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-400 border border-zinc-300 dark:border-zinc-700 hover:border-zinc-500 hover:text-zinc-900 dark:hover:text-white px-3 py-1.5 transition-colors cursor-default; }
+  }
+</style>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const el = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+
+/* ---------- data ---------- */
+const links = [["Home","#home"],["About","#about"],["Projects","#projects"],["Services","#services"],["Contact","#contact"]];
+const techs = ["Next.js","React","TypeScript","Node.js","Prisma","PostgreSQL","Flutter","Firebase","AWS","Tailwind CSS","Git","Figma","Postman"];
+const stats = [[2,"+","Years in Industry"],[20,"+","Technologies Mastered"],[4,"+","Projects Shipped"],[3,"","Companies Worked At"]];
+const steps = [
+  ["01","Brief","We talk scope, goals, and timeline. I ask the questions that save time later — before a line of code is written."],
+  ["02","Plan","Architecture, stack, and milestones mapped out clearly. You know exactly what's being built and when."],
+  ["03","Build","Clean code, regular updates. You're not left wondering what's happening — I communicate throughout."],
+  ["04","Ship","Deployment, testing, and handover done properly. I don't disappear after launch."],
+];
+const facts = [["Name","Nabil Adib"],["Role","Full Stack Developer"],["Email","nabiladib70@gmail.com"],["Phone","019-2075390"],["Location","Selangor, MY"],["Languages","English, Malay"],["GitHub","nebneb97","https://github.com/nebneb97"],["LinkedIn","nabiladib","https://linkedin.com/in/nabiladib"]];
+const brief = [
+  "Started with a Diploma in Computer Science, finished a Degree in Netcentric Computing at UiTM.",
+  "Found my footing in full stack development - where design decisions have real consequences.",
+  "Currently leading feature development and mentoring interns at an enterprise software company.",
+  "I build things because seeing someone use what I made, and watching it actually help them, never gets old.",
+];
+const experience = [
+  { company:"EBH IT Solutions", location:"Seri Kembangan, Selangor", role:"Full Stack Developer", duration:"Dec 2025 - Present", bullets:[
+    "Developed and maintained enterprise web applications using Next.js, React, TypeScript, Node.js, Prisma ORM, and PostgreSQL.",
+    "Led planning and development of an enterprise media intelligence platform, including AI-powered analysis, social listening scraping via Apify, and reporting across dashboard, analytics, and administration modules.",
+    "Developed REST APIs, database schemas, authentication, and RBAC; managed AWS deployments across Amplify, EC2, Elastic Beanstalk, S3, Cognito, and Cloudflare.",
+    "Supervised and mentored three software development interns by assigning tasks, reviewing progress, and providing technical guidance."] },
+  { company:"Al-Ain IT Consultants Sdn Bhd", location:"Bukit Jalil, Selangor", role:"Frontend Developer Intern", duration:"Mar 2024 - Jul 2024", bullets:[
+    "Developed a cloud-based software testing platform using Next.js, TypeScript, and React, enabling smooth test execution and real-time monitoring.",
+    "Developed responsive user profile and account management pages as part of the core frontend team.",
+    "Integrated GitHub workflows and managed tasks using Taiga, collaborating to debug and resolve 30+ page-specific issues, improving testing reliability by 25%.",
+    "Monitored the production website and created 10-15 detailed issue tickets in Taiga, ensuring timely resolution."] },
+  { company:"Hezmedia Interactive Sdn Bhd", location:"Petaling Jaya, Selangor", role:"Frontend Developer Intern", duration:"Sep 2021 - Feb 2022", bullets:[
+    "Developed a responsive WordPress landing page for a mobile application.",
+    "Built a FlutterFlow facility management app integrated with Firebase, supporting 100+ daily field records.",
+    "Conducted functional testing, identifying and reporting 30+ UI and functional defects, improving application stability."] },
+];
+const education = [
+  { institution:"Universiti Teknologi MARA (UiTM), Shah Alam", degree:"Bachelor of Computer Science (Hons.) - Netcentric Computing", grade:"CGPA 3.53", duration:"2022 - 2024" },
+  { institution:"Universiti Teknologi MARA (UiTM), Kuala Terengganu", degree:"Diploma in Computer Science", grade:"CGPA 3.71", duration:"2019 - 2022" },
+];
+const skillGroups = [
+  ["Frontend",["React","Next.js","TypeScript","JavaScript","Tailwind CSS","HTML5","CSS3"]],
+  ["Backend",["Node.js","Prisma ORM","Laravel","PHP","Java"]],
+  ["Database",["PostgreSQL","MySQL","MongoDB","Firebase"]],
+  ["Mobile",["Flutter","Dart"]],
+  ["Cloud & Tools",["AWS","Git","GitHub","Postman","Figma","Puppeteer"]],
+];
+const projects = [
+  { num:"01", cat:"Enterprise Web App", type:"web", title:"Media Command Centre (MCC)", img:"public/assets/Image%20MCC%20LOGIN.png",
+    desc:"Enterprise media intelligence platform for monitoring, analysing, and reporting news coverage across multiple sources. Led planning and development, designed Prisma schemas, implemented authentication and RBAC, and integrated frontend and backend modules via REST APIs. Deployed on AWS across seven services with Cloudflare.",
+    note:"The project where I learned what 'production at scale' actually means. My name was on the architecture decisions — that changes how carefully you think.",
+    stack:["Next.js","React","TypeScript","Node.js","Prisma","PostgreSQL","AWS"] },
+  { num:"02", cat:"Enterprise Web App", type:"web", title:"ePIBG – Digital School Platform", img:"public/assets/Gambar%20EPIBG.png",
+    desc:"Digital school management platform supporting parent engagement, school administration, attendance, payments, and activity management. Led the Digital Consent and Treasurer modules end-to-end — from planning through deployment on AWS Amplify.",
+    note:"The Treasurer module taught me how many edge cases exist in anything that touches money. Worth every hour of careful testing.",
+    stack:["Next.js","React","TypeScript","Node.js","Prisma","PostgreSQL","AWS"] },
+  { num:"03", cat:"Fullstack Web App", type:"web", title:"Cloud-based Testing Platform", github:"https://github.com/nebneb97",
+    desc:"Platform built during my internship at Al-Ain IT Consultants to request and manage software testing tasks. Real-time status tracking, role-based access control, and a structured request/approval workflow. Resolved 30+ frontend issues, improving testing reliability by 25%.",
+    note:"My first time inheriting a codebase I didn't write. Resolving 30+ issues taught me to read other people's code before I touch anything.",
+    stack:["Next.js","React","Prisma","Tailwind CSS","TypeScript"] },
+  { num:"04", cat:"Mobile App", type:"mobile", title:"Equip&Go Rental App", github:"https://github.com/nebneb97",
+    desc:"Cross-platform Flutter mobile app for renting outdoor activity equipment. Users can discover, book, and manage rentals based on location and availability. Google Maps integration, Firebase real-time data, push notifications, and multi-role access for users, vendors, and admins.",
+    note:"Built this one because the idea was fun. One codebase, two platforms, real users — still one of my favourites to talk about.",
+    stack:["Flutter","Firebase"] },
+];
+const services = [
+  { num:"01", title:"Full Stack Web Development", problem:"You need a product that ships and holds up under real usage.",
+    desc:"I build end-to-end web applications — responsive Next.js frontends, Node.js backends, REST APIs, database design, and authentication. This is where most of my professional time goes, and where I've learned what it actually takes to ship something people depend on.",
+    proof:[["Media Command Centre","01"],["ePIBG","02"]], stack:["Next.js","React","Node.js","TypeScript","Tailwind CSS"] },
+  { num:"02", title:"Backend & Database", problem:"You need architecture that won't become someone else's problem later.",
+    desc:"I design and develop scalable backend services, RESTful APIs, and database schemas using Node.js, Prisma ORM, and PostgreSQL. The architectural decisions here have real consequences — I take them seriously. RBAC, auth flows, schema design — the part most people don't see but everyone feels.",
+    proof:[["Media Command Centre","01"]], stack:["Node.js","Prisma ORM","PostgreSQL","MongoDB","TypeScript"] },
+  { num:"03", title:"Mobile App Development", problem:"You need mobile users without building and maintaining two codebases.",
+    desc:"I build cross-platform mobile apps using Flutter and Firebase. I built Equip&Go from scratch — Google Maps, real-time data, push notifications, multi-role access for users, vendors, and admins. One codebase, two platforms, real users.",
+    proof:[["Equip&Go Rental App","04"]], stack:["Flutter","Firebase"] },
+  { num:"04", title:"Cloud & Deployment", problem:"You need it live, stable, and not waking you up at 2am.",
+    desc:"I deploy and manage production applications on AWS and Vercel — environment configuration, CI/CD setup, and deployment verification. Shipping MCC across seven AWS services (Amplify, EC2, Elastic Beanstalk, S3, Cognito, Cloudflare) taught me more about production infrastructure than anything else.",
+    proof:[["Media Command Centre","01"],["ePIBG","02"]], stack:["AWS","Next.js","Node.js","PostgreSQL"] },
+];
+const expect = [
+  "I'll tell you honestly if something won't work before we start.",
+  "I communicate throughout — you won't be left wondering.",
+  "I've worked with CTOs and mentored interns. I adapt.",
+  "I cover web and mobile — one developer, two platforms.",
+];
+const faqs = [
+  ["Are you available for freelance work?","Yes — I'm open to freelance projects alongside my full-time role. Reach out with your scope and timeline and we'll see if it's a fit."],
+  ["What kind of projects do you take on?","Full stack web apps (Next.js, Node.js), mobile apps (Flutter), backend APIs, and cloud deployments on AWS or Vercel. I work best with defined requirements and a clear scope."],
+  ["How do we get started?","Fill in the contact form or email me directly. I'll get back to you and we can schedule a call to discuss your project in detail."],
+  ["Do you work with clients outside Malaysia?","Yes — I work fully remote with no geographic restrictions. I'm comfortable with async communication across time zones."],
+  ["Can you handle both design and development?","I focus on development. I can work from your Figma files, or recommend a designer to collaborate with if you don't have one."],
+  ["What does 'Demo on request' mean for your projects?","Some of my projects are enterprise applications on private infrastructure. I can walk you through them live on a video call."],
+];
+
+/* ---------- render ---------- */
+const chip = (t) => `<span class="chip">${t}</span>`;
+
+links.forEach(([n, h]) => {
+  $("#desk-nav").append(el(`<a href="${h}" data-nav="${h}" class="font-mono text-xs uppercase tracking-widest text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors">${n}</a>`));
+  $("#m-nav").append(el(`<a href="${h}" data-close data-mnav="${h}" class="text-3xl font-bold tracking-tight text-zinc-400 dark:text-zinc-700">${n}</a>`));
+  $("#foot-nav").append(el(`<a href="${h}" class="font-mono text-xs text-zinc-500 hover:text-sky-600 dark:hover:text-sky-400 uppercase tracking-widest transition-colors w-fit">${n}</a>`));
+});
+$("#marquee").innerHTML = [...techs, ...techs].map(t => `<span class="whitespace-nowrap text-zinc-500 text-sm font-medium hover:text-sky-600 dark:hover:text-sky-400 transition-colors">${t}</span>`).join("");
+$("#stats").innerHTML = stats.map(([n, s, t]) => `
+  <div class="reveal flex flex-col items-center justify-center py-8 px-4">
+    <div class="flex items-end gap-0.5 text-sky-600 dark:text-sky-500"><span data-count="${n}" class="font-mono text-3xl sm:text-4xl xl:text-5xl font-bold">0</span><span class="text-2xl xl:text-3xl font-bold mb-1">${s}</span></div>
+    <p class="mt-2 text-zinc-500 text-xs xl:text-sm text-center max-w-[120px]">${t}</p></div>`).join("");
+$("#process").innerHTML = steps.map(([n, t, b]) => `
+  <div class="reveal bg-white dark:bg-[#060608] p-6 xl:p-8 flex flex-col gap-4 group hover:bg-zinc-50 dark:hover:bg-zinc-900/60 transition-colors">
+    <span class="font-mono text-[56px] font-black text-zinc-200 dark:text-zinc-800 leading-none group-hover:text-sky-500/30 transition-colors select-none">${n}</span>
+    <div><h3 class="font-bold text-lg mb-2 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">${t}</h3><p class="text-zinc-500 text-sm leading-relaxed">${b}</p></div></div>`).join("");
+$("#facts").innerHTML = facts.map(([l, v, h]) => `
+  <div class="flex justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 py-2"><span class="text-zinc-500 uppercase tracking-widest flex-shrink-0">${l}</span>
+  ${h ? `<a href="${h}" target="_blank" rel="noopener" class="text-sky-600 dark:text-sky-400 hover:underline text-right truncate">${v}</a>` : `<span class="text-right">${v}</span>`}</div>`).join("");
+$("#brief").innerHTML = brief.map((l, i) => `<div class="reveal flex gap-3 text-zinc-600 dark:text-zinc-400 text-[14px] leading-relaxed"><span class="font-mono text-zinc-300 dark:text-zinc-700 flex-shrink-0 mt-px">${String(i + 1).padStart(2, "0")}</span>${l}</div>`).join("");
+$("#exp").innerHTML = experience.map(x => `
+  <div class="reveal grid grid-cols-1 md:grid-cols-[1.4fr_3fr] gap-5 md:gap-8 border-b border-zinc-200 dark:border-zinc-800 py-8">
+    <div class="font-mono text-[11px] leading-[2] text-zinc-500"><div>${x.duration}</div><div>${x.location}</div>
+      ${x.duration.includes("Present") ? `<div class="text-sky-600 dark:text-sky-500 mt-2 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse"></span>Current</div>` : ""}</div>
+    <div><h3 class="font-bold text-xl leading-tight tracking-[-0.025em] mb-1">${x.role}</h3><p class="text-zinc-500 text-sm mb-5">${x.company}</p>
+      <ul class="flex flex-col gap-2.5">${x.bullets.map(b => `<li class="flex gap-3 text-zinc-600 dark:text-zinc-400 text-[14px] leading-relaxed"><span class="text-sky-600 dark:text-sky-500 font-mono flex-shrink-0">-</span>${b}</li>`).join("")}</ul></div></div>`).join("");
+$("#edu").innerHTML = education.map(x => `
+  <div class="grid grid-cols-1 md:grid-cols-[1.4fr_3fr] gap-5 md:gap-8 border-b border-zinc-200 dark:border-zinc-800 py-8">
+    <div class="font-mono text-[11px] leading-[2] text-zinc-500"><div>${x.duration}</div><div class="text-sky-600 dark:text-sky-400">${x.grade}</div></div>
+    <div><h3 class="font-bold text-lg leading-snug tracking-tight mb-1">${x.degree}</h3><p class="text-zinc-500 text-sm">${x.institution}</p></div></div>`).join("");
+$("#skills").innerHTML = skillGroups.map(([l, s]) => `<div><p class="font-mono text-zinc-500 text-[10px] uppercase tracking-widest mb-3">${l}</p><div class="flex flex-wrap gap-2">${s.map(n => `<div class="border border-zinc-200 dark:border-zinc-800 hover:border-sky-500/40 hover:bg-sky-500/5 px-4 py-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all cursor-default">${n}</div>`).join("")}</div></div>`).join("");
+$("#svc").innerHTML = services.map(s => `
+  <div class="reveal grid grid-cols-1 xl:grid-cols-[1.4fr_3fr] gap-8 xl:gap-16 border-b border-zinc-200 dark:border-zinc-800 py-12">
+    <div class="flex flex-col gap-6"><div><p class="font-mono text-zinc-400 dark:text-zinc-600 text-[11px] mb-2">${s.num}</p><h3 class="font-bold text-lg leading-tight tracking-tight">${s.title}</h3></div>
+      <div class="flex flex-wrap gap-2">${s.stack.map(chip).join("")}</div></div>
+    <div class="flex flex-col gap-5"><p class="text-xl font-semibold leading-snug tracking-tight">${s.problem}</p>
+      <p class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">${s.desc}</p>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 border-t border-zinc-200/60 dark:border-zinc-800/60"><span class="font-mono text-zinc-400 dark:text-zinc-600 text-[10px] uppercase tracking-widest mt-3">Seen in</span>
+        ${s.proof.map(([l, n]) => `<a href="#projects" data-open="${n}" class="font-mono text-sky-600 dark:text-sky-400 text-xs hover:text-sky-700 dark:hover:text-sky-300 underline underline-offset-4 decoration-sky-500/30 mt-3 py-1">${l} →</a>`).join("")}</div>
+      <a href="#contact" class="font-mono text-[11px] uppercase tracking-widest text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors w-fit">Work with me on this →</a></div></div>`).join("");
+$("#expect").innerHTML = expect.map((p, i) => `<li class="flex items-start gap-2.5 text-[13px] text-zinc-600 dark:text-zinc-400"><span class="font-mono text-zinc-300 dark:text-zinc-700 flex-shrink-0">${String(i + 1).padStart(2, "0")}</span>${p}</li>`).join("");
+$("#faq").innerHTML = faqs.map(([q, a], i) => `
+  <div class="border-b border-zinc-200 dark:border-zinc-800 ${i % 2 === 0 ? "xl:border-r" : ""} ${i >= faqs.length - 2 ? "xl:border-b-0" : ""} last:border-b-0">
+    <button data-faq class="w-full flex items-start justify-between px-6 py-5 text-left hover:bg-zinc-100 dark:hover:bg-zinc-900/40 transition-colors gap-4"><span class="text-sm font-medium leading-snug">${q}</span><span class="plus text-sky-600 dark:text-sky-500 text-lg flex-shrink-0 transition-transform duration-200">+</span></button>
+    <div class="acc-panel"><div><p class="px-6 pb-5 text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">${a}</p></div></div></div>`).join("");
+$("#yr").textContent = new Date().getFullYear();
+
+/* ---------- projects accordion + filter ---------- */
+let filter = "All";
+function renderProjects(openNum) {
+  const list = projects.filter(p => filter === "All" || (filter === "Mobile" ? p.type === "mobile" : p.type === "web"));
+  $("#acc").innerHTML = list.map(p => `
+    <div data-proj="${p.num}">
+      <button data-toggle class="w-full border-b border-zinc-200 dark:border-zinc-800 py-6 px-2 flex items-center gap-6 xl:gap-10 group hover:bg-zinc-100/60 dark:hover:bg-zinc-900/40 transition-colors text-left">
+        <span class="font-mono text-zinc-400 dark:text-zinc-600 text-sm w-8 flex-shrink-0">${p.num}</span>
+        <h3 class="ttl text-xl xl:text-2xl font-bold flex-1 transition-colors group-hover:text-zinc-600 dark:group-hover:text-zinc-300">${p.title}</h3>
+        <span class="font-mono text-zinc-500 text-[10px] uppercase tracking-widest hidden xl:block">${p.cat}</span>
+        <span class="plus text-2xl font-light text-zinc-400 dark:text-zinc-600 transition-all duration-300">+</span>
+      </button>
+      <div class="acc-panel"><div>
+        <div class="border-b border-zinc-200 dark:border-zinc-800 grid grid-cols-1 xl:grid-cols-2">
+          <div class="relative h-48 xl:h-[420px] bg-white dark:bg-zinc-950 overflow-hidden xl:border-r border-zinc-200 dark:border-zinc-800">
+            ${p.img ? `<img src="${p.img}" alt="${p.title}" loading="lazy" class="absolute inset-0 w-full h-full object-contain object-top p-4">` : `<div class="w-full h-full flex items-center justify-center"><span class="font-mono text-zinc-200 dark:text-zinc-800 text-8xl font-black select-none">${p.num}</span></div>`}
+          </div>
+          <div class="bg-white dark:bg-zinc-900 p-6 xl:p-10 flex flex-col justify-between">
+            <div class="flex flex-col gap-5">
+              <span class="font-mono text-sky-600 dark:text-sky-400 text-[10px] uppercase tracking-widest">${p.cat}</span>
+              <p class="text-zinc-700 dark:text-zinc-300 text-sm leading-relaxed">${p.desc}</p>
+              <p class="font-mono text-zinc-500 text-[11px] leading-relaxed border-l-2 border-zinc-300 dark:border-zinc-700 pl-3">${p.note}</p>
+              <div class="flex flex-wrap gap-2 pt-1">${p.stack.map(chip).join("")}</div>
+            </div>
+            <div class="flex items-center gap-3 mt-8 pt-6 border-t border-zinc-200 dark:border-zinc-800">
+              ${p.github ? `<a href="${p.github}" target="_blank" rel="noopener" class="font-mono text-xs uppercase tracking-widest text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white border border-zinc-300 dark:border-zinc-700 hover:border-zinc-500 px-4 py-2.5 transition-colors">GitHub</a>` : ""}
+              <span class="font-mono text-zinc-400 dark:text-zinc-600 text-[10px] uppercase tracking-widest">Demo on request</span>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>`).join("");
+  if (openNum) setProject(openNum, true);
+}
+function setProject(num, open) {
+  document.querySelectorAll("[data-proj]").forEach(w => {
+    const on = open && w.dataset.proj === num;
+    w.querySelector(".acc-panel").classList.toggle("open", on);
+    w.querySelector(".ttl").classList.toggle("text-sky-600", on);
+    w.querySelector(".ttl").classList.toggle("dark:text-sky-400", on);
+    const pl = w.querySelector(".plus"); pl.classList.toggle("rotate-45", on); pl.classList.toggle("text-sky-600", on);
+  });
+}
+$("#filters").innerHTML = ["All", "Web", "Mobile"].map(f => `<button data-filter="${f}" class="font-mono text-xs uppercase tracking-widest px-5 py-2.5 border transition-all"></button>`).join("");
+function paintFilters() {
+  document.querySelectorAll("[data-filter]").forEach(b => {
+    const on = b.dataset.filter === filter; b.textContent = b.dataset.filter;
+    b.className = "font-mono text-xs uppercase tracking-widest px-5 py-2.5 border transition-all " + (on
+      ? "bg-zinc-900 text-white border-zinc-900 dark:bg-white dark:text-zinc-950 dark:border-white"
+      : "border-zinc-300 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400 hover:border-zinc-500 hover:text-zinc-900 dark:hover:text-white");
+  });
+}
+paintFilters(); renderProjects();
+
+/* ---------- interactions ---------- */
+document.addEventListener("click", (e) => {
+  const f = e.target.closest("[data-filter]");
+  if (f) { filter = f.dataset.filter; paintFilters(); renderProjects(); return; }
+  const t = e.target.closest("[data-toggle]");
+  if (t) { const w = t.closest("[data-proj]"); setProject(w.dataset.proj, !w.querySelector(".acc-panel").classList.contains("open")); return; }
+  const q = e.target.closest("[data-faq]");
+  if (q) { const p = q.nextElementSibling, on = !p.classList.contains("open"); p.classList.toggle("open", on); q.querySelector(".plus").style.transform = on ? "rotate(45deg)" : ""; return; }
+  const o = e.target.closest("[data-open]");
+  if (o) { if (filter !== "All") { filter = "All"; paintFilters(); renderProjects(); } setProject(o.dataset.open, true); }
+  if (e.target.closest("[data-close]")) closeNav();
+});
+
+// mobile nav
+const panel = $("#m-panel"), back = $("#m-back");
+const openNav = () => { panel.classList.remove("translate-x-full"); back.classList.remove("hidden"); document.body.style.overflow = "hidden"; };
+function closeNav() { panel.classList.add("translate-x-full"); back.classList.add("hidden"); document.body.style.overflow = ""; }
+$("#burger").onclick = openNav; $("#m-close").onclick = closeNav; back.onclick = closeNav;
+
+// theme
+const themeBtn = $("#theme");
+const paintTheme = () => themeBtn.textContent = document.documentElement.classList.contains("dark") ? "☀" : "☾";
+themeBtn.onclick = () => {
+  const dark = document.documentElement.classList.toggle("dark");
+  try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+  paintTheme();
+};
+paintTheme();
+
+// hide-on-scroll header
+let lastY = 0; const header = $("#header");
+addEventListener("scroll", () => {
+  const y = scrollY;
+  header.classList.toggle("-translate-y-full", y >= 80 && y > lastY);
+  lastY = y;
+}, { passive: true });
+
+// active nav link
+const sections = ["home", "about", "projects", "services", "contact"].map(id => document.getElementById(id));
+const spy = new IntersectionObserver((es) => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  const h = "#" + en.target.id;
+  document.querySelectorAll("[data-nav]").forEach(a => { const on = a.dataset.nav === h;
+    a.classList.toggle("text-sky-600", on); a.classList.toggle("dark:text-sky-500", on); a.classList.toggle("text-zinc-500", !on); });
+  document.querySelectorAll("[data-mnav]").forEach(a => { const on = a.dataset.mnav === h;
+    a.classList.toggle("text-zinc-900", on); a.classList.toggle("dark:text-white", on); a.classList.toggle("text-zinc-400", !on); a.classList.toggle("dark:text-zinc-700", !on); });
+}), { rootMargin: "-40% 0px -55% 0px" });
+sections.forEach(s => spy.observe(s));
+
+// reveal + count-up
+const countUp = (n) => { const to = +n.dataset.count, t0 = performance.now(), d = 1800;
+  const step = (t) => { const p = Math.min((t - t0) / d, 1); n.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step); };
+const io = new IntersectionObserver((es) => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  en.target.classList.add("in"); io.unobserve(en.target);
+  en.target.querySelectorAll("[data-count]").forEach(countUp);
+}), { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach((n, i) => { n.style.transitionDelay = (i % 4) * 0.08 + "s"; io.observe(n); });
+
+// typewriter
+(() => { const roles = ["Full Stack Developer", "Software Engineer", "Flutter Developer"], out = $("#type"); let r = 0, c = 0, del = false;
+  const tick = () => { const cur = roles[r]; out.textContent = cur.slice(0, c); let wait = 80;
+    if (!del && c < cur.length) c++;
+    else if (!del) { del = true; wait = 1800; }
+    else if (c > 0) { c--; wait = 40; }
+    else { del = false; r = (r + 1) % roles.length; }
+    setTimeout(tick, wait); };
+  tick(); })();
+
+// copy email
+$("#copy-email").onclick = () => {
+  try { navigator.clipboard.writeText("nabiladib70@gmail.com"); } catch (e) {}
+  const l = $("#copy-label"); l.textContent = "Copied!"; setTimeout(() => l.textContent = "nabiladib70@gmail.com", 2000);
+};
+
+// contact form (mailto — this standalone page has no backend)
+$("#form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = e.target, v = (n) => f[n].value.trim(), errs = {};
+  if (!v("firstName")) errs.firstName = "First name is required.";
+  if (!v("email")) errs.email = "Email is required."; else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) errs.email = "Enter a valid email address.";
+  if (!v("message")) errs.message = "Message is required.";
+  ["firstName", "email", "message"].forEach(n => { f[n].classList.toggle("bad", !!errs[n]); f[n].parentElement.querySelector(".err").textContent = errs[n] || ""; });
+  if (Object.keys(errs).length) return;
+  const body = `${v("message")}\n\n— ${v("firstName")} ${v("lastName")}\n${v("email")}${v("phone") ? "\n" + v("phone") : ""}`;
+  location.href = `mailto:nabiladib70@gmail.com?subject=${encodeURIComponent("Portfolio enquiry" + (v("service") ? " — " + v("service") : ""))}&body=${encodeURIComponent(body)}`;
+});
+</script>
+</body>
+</html>
